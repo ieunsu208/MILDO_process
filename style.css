@@ -221,7 +221,7 @@ html { overflow-y: scroll; }
 }
 .overview__10 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0;
   position: relative;
   flex-shrink: 0;
@@ -756,7 +756,7 @@ html { overflow-y: scroll; }
 }
 .consumer__11 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   position: relative;
   flex-shrink: 0;
   color: #ccc;
@@ -1122,7 +1122,7 @@ html { overflow-y: scroll; }
 }
 .market__7 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   position: relative;
   flex-shrink: 0;
@@ -1668,7 +1668,7 @@ html { overflow-y: scroll; }
 }
 .brand-scan__31 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0;
   position: relative;
   flex-shrink: 0;
@@ -2521,6 +2521,7 @@ html { overflow-y: scroll; }
   letter-spacing: -0.5549px;
 }
 .scent__12 {
+  font-weight: 400;
   position: relative;
   flex-shrink: 0;
   color: #ccc;
@@ -2651,7 +2652,7 @@ html { overflow-y: scroll; }
 }
 .scent__25 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.4;
   position: relative;
   flex-shrink: 0;
@@ -2695,7 +2696,7 @@ html { overflow-y: scroll; }
 }
 .scent__30 {
   font-family: "Pretendard", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   position: relative;
   flex-shrink: 0;
   font-size: 34px;
@@ -4862,7 +4863,7 @@ html { overflow-y: scroll; }
 .app-flow__5 {
   position: absolute;
   height: 1386px;
-  left: -73px;
+  left: 0;
   top: 328px;
   width: 1833px;
 }
@@ -5116,4 +5117,33 @@ html { overflow-y: scroll; }
 .app-flow__38 {
   position: absolute;
   inset: -0.11% 0;
+}
+
+/* Section fade-up on scroll */
+.js-fade .section {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-fade .section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-fade .section { opacity: 1; transform: none; transition: none; }
+}
+
+/* Overview text fade-up (all text together, follows section visibility) */
+.js-fade .overview .overview__6 {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-fade .overview.is-visible .overview__6 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-fade .overview .overview__6 { opacity: 1; transform: none; transition: none; }
 }

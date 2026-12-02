@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=1920">
   <title>밀도 MILDO 프로세스</title>
   <link rel="stylesheet" href="style.css">
+  <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js-fade');</script>
 </head>
 <body>
   <!-- Figma 'Linear burn' blend on a solid backdrop -->
@@ -41,7 +42,7 @@
         </div>
         <div class="hero__11">
           <p class="hero__12">역할</p>
-          <p class="hero__13">기획, 로고 디자인, 패키지 다지안, 웹 디자인, 앱 디자인</p>
+          <p class="hero__13">기획, 로고 디자인, 패키지 디자인, 웹 디자인, 앱 디자인</p>
         </div>
       </div>
     </section>
@@ -80,7 +81,7 @@
             </div>
             <div class="identity__7">
               <p class="identity__8">마패의 재해석</p>
-              <p class="identity__9">몸에 지니는 표식에서 풀발한 브랜즈 조형</p>
+              <p class="identity__9">몸에 지니는 표식에서 출발한 브랜드 조형</p>
             </div>
           </div>
           <div class="identity__10">
@@ -262,7 +263,7 @@
           <div class="consumer__38">
             <div class="consumer__39">
               <div class="consumer__40"></div>
-              <p class="consumer__41">백화점 브랜드 매장( 39.4%)</p>
+              <p class="consumer__41">백화점 브랜드 매장(39.4%)</p>
             </div>
             <div class="consumer__42">
               <div class="consumer__43"></div>
@@ -607,7 +608,7 @@
                 <div class="persona__24">
                   <div class="persona__25">
                     <div class="persona__26"></div>
-                    <p class="persona__27"><span class="persona__29">비슷한 향수병 디자인</span><span class="persona__28">으로 인한 낮은 소장</span></p>
+                    <p class="persona__27"><span class="persona__29">비슷한 향수병 디자인</span><span class="persona__28">으로 인한 낮은 소장 가치</span></p>
                   </div>
                   <div class="persona__25">
                     <div class="persona__26"></div>
@@ -666,7 +667,7 @@
             <div class="scent__14">
               <div class="scent__15">
                 <p class="scent__16">단독 또는 레이어링</p>
-                <p class="scent__12">각 향을 즐기거나겹쳐 사용</p>
+                <p class="scent__12">각 향을 즐기거나 겹쳐 사용</p>
               </div>
             </div>
             <div class="scent__17">
@@ -1306,6 +1307,17 @@
       }
       update();
       window.addEventListener('resize', update);
+    })();
+
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          // 아래로 스크롤해 들어올 때만 페이드 업, 위쪽으로 지나간 섹션은 보이는 상태 유지
+          entry.target.classList.toggle('is-visible', entry.isIntersecting || entry.boundingClientRect.top < 0);
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.section').forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>
