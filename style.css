@@ -5147,3 +5147,35 @@ html { overflow-y: scroll; }
 @media (prefers-reduced-motion: reduce) {
   .js-fade .overview .overview__6 { opacity: 1; transform: none; transition: none; }
 }
+
+/* Scroll-to-top button (Figma: 최종 / up_btn) */
+.up-btn {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  border-radius: 100px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.up-btn.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+}
+.up-btn img { display: block; width: 34px; height: 34px; }
+@media (prefers-reduced-motion: reduce) {
+  .up-btn, .up-btn.is-shown { transform: none; transition: none; }
+}

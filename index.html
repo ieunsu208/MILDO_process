@@ -1297,6 +1297,9 @@
     </section>
   </main>
   </div>
+  <button type="button" class="up-btn" aria-label="맨 위로 이동">
+    <img src="images/figma/up-btn-arrow-upward.svg" width="34" height="34" alt="">
+  </button>
   <script>
     (function () {
       var page = document.querySelector('.process');
@@ -1318,6 +1321,20 @@
         });
       }, { threshold: 0.1 });
       document.querySelectorAll('.section').forEach(function (el) { io.observe(el); });
+    })();
+
+    (function () {
+      // 100px 이상 스크롤하면 우측 하단에 맨 위로 버튼 표시
+      var btn = document.querySelector('.up-btn');
+      function toggle() {
+        btn.classList.toggle('is-shown', window.scrollY >= 100);
+      }
+      toggle();
+      window.addEventListener('scroll', toggle, { passive: true });
+      btn.addEventListener('click', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
     })();
   </script>
 </body>
